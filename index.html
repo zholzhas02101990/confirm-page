@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Подтверждение</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <section id="ask" hidden>
+    <h1 id="title"></h1>
+    <div id="text"></div>
+    <p id="left" class="dim"></p>
+    <button id="yes" disabled>Подтвердить</button>
+    <button id="no" class="plain" disabled>Отклонить</button>
+    <button id="lock" class="stop" disabled>Это не я, остановить бота</button>
+  </section>
+  <section id="pair" hidden>
+    <h1>Привязка устройства</h1>
+    <p>Продолжайте, только если вы сами запустили привязку на своём компьютере. Бот и поддержка об этом никогда не просят.</p>
+    <p>Номер этого устройства. Компьютер покажет такой же:</p>
+    <p id="fp"></p>
+    <label for="code">Код с экрана компьютера</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16">
+    <button id="send" disabled>Привязать</button>
+  </section>
+  <p id="note" role="status"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
