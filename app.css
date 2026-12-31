@@ -16,6 +16,10 @@ label { display: block; margin-bottom: 6px; }
 input { width: 100%; padding: 14px; font: inherit; font-size: 20px; letter-spacing: 1px; color: inherit; background: var(--box); border: 1px solid var(--dim); border-radius: 12px; }
 button { display: block; width: 100%; min-height: 52px; margin-top: 12px; padding: 12px; font: inherit; font-weight: 600; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-fg); }
 button.plain { background: var(--box); color: var(--fg); }
-button.stop { margin-top: 28px; background: none; border: 1px solid var(--red); color: var(--red); }
+button.ok { background: #15803d; color: #fff; }
+button.stop { margin-top: 28px; background: var(--red); color: #fff; }
+/* Вид А (выбор владельца 31.12.2026): значок в заголовке, зелёная «Подтвердить», светлая «Отклонить», красная «Это не я». */
+#title::before { content: "🔐 "; }
+#title.unlock::before { content: "🔓 "; }
 button:disabled { opacity: .5; }
 #note:empty { display: none; }

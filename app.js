@@ -126,12 +126,12 @@ async function showRequest(packed) {
   $('title').textContent = r.t;
   $('text').replaceChildren(...r.x.split('\n').map(row));
   $('ask').hidden = false;
-  if (unlock) { $('yes').textContent = 'Разблокировать'; $('no').hidden = $('lock').hidden = true; }
+  if (unlock) { $('yes').textContent = '🔓 Разблокировать'; $('no').hidden = $('lock').hidden = true; $('title').classList.add('unlock'); }
   if (!d) { note('Это устройство не привязано, подтвердить с него нельзя. Привязка запускается только на компьютере владельца.'); return; }
   // Часы телефона могут врать, поэтому время только подсказывает, а кнопки не выключает: опоздавший ответ отклонит компьютер.
   const tick = () => {
     const s = Math.floor(r.u - Date.now() / 1000);
-    $('left').textContent = s > 86400 ? '' : s > 0 ? `Бот ждёт ответа ещё ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : 'Похоже, время вышло. Если ответ не примут, попросите бота повторить.';
+    $('left').textContent = s > 86400 ? '' : s >= 60 ? `⏳ осталось ${Math.floor(s / 60)} мин` : s > 0 ? '⏳ осталось меньше минуты' : 'Похоже, время вышло. Если ответ не примут, попросите бота повторить.';
   };
   setInterval(tick, 1000);
   tick();
